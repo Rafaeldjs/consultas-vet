@@ -12,16 +12,16 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div>
-          <p class="eyebrow">Controle volante</p>
+          <p class="eyebrow">Controle Volante</p>
           <h1>Consultas</h1>
         </div>
-        <button id="btnSettings" class="icon-btn" aria-label="Configura??es" title="Configura??es">
+        <button id="btnSettings" class="icon-btn" aria-label="Configurações" title="Configurações">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.8"/><path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.5-2.6-2.5 1a7 7 0 0 0-1.7-1l-.4-2.7h-3l-.4 2.7a7 7 0 0 0-1.7 1l-2.5-1-1.5 2.6L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.5 2.6 2.5-1a7 7 0 0 0 1.7 1l.4 2.7h3l.4-2.7a7 7 0 0 0 1.7-1l2.5 1 1.5-2.6L18.9 13A7 7 0 0 0 19 12Z" stroke="currentColor" stroke-width="1.4"/></svg>
         </button>
       </div>
       <div class="summary-strip" id="summaryStrip">
         <div class="summary-item">
-          <span class="summary-label">Total m?s</span>
+          <span class="summary-label">Total do Mês</span>
           <strong id="sumTotal">R$ 0,00</strong>
         </div>
         <div class="summary-item">
@@ -38,17 +38,17 @@
     <main class="main">
       <section class="panel filters">
         <div class="field">
-          <label for="filterMonth">M?s</label>
+          <label for="filterMonth">Mês</label>
           <input type="month" id="filterMonth">
         </div>
         <div class="field">
-          <label for="filterClinic">Cl?nica</label>
+          <label for="filterClinic">Clínica</label>
           <select id="filterClinic">
             <option value="">Todas</option>
           </select>
         </div>
         <div class="field field-full">
-          <label for="filterSearch">Buscar (pet, tutor, cl?nica)</label>
+          <label for="filterSearch">Buscar (pet, tutor, clínica)</label>
           <input type="search" id="filterSearch" placeholder="Ex.: Mel, Ana, CVS..." autocomplete="off">
         </div>
         <div class="chips">
@@ -60,8 +60,8 @@
 
       <section class="panel stats-panel">
         <button class="stats-toggle" id="btnToggleStats" aria-expanded="false">
-          <span>Resumo por cl?nica (m?s)</span>
-          <span class="chevron" id="statsChevron">?</span>
+          <span>Resumo por Clínica (Mês)</span>
+          <span class="chevron" id="statsChevron">▾</span>
         </button>
         <div class="stats-body" id="statsBody" hidden>
           <div id="clinicStats" class="clinic-stats"></div>
@@ -88,14 +88,14 @@
     </button>
   </div>
 
-  <!-- Modal: formul?rio -->
+  <!-- Modal: formulário -->
   <div class="modal" id="formModal" aria-hidden="true">
     <div class="modal-backdrop" id="formBackdrop"></div>
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
       <div class="modal-handle"></div>
       <div class="modal-header">
-        <h2 id="formTitle">Nova consulta</h2>
-        <button class="icon-btn ghost" id="btnCloseForm" aria-label="Fechar">?</button>
+        <h2 id="formTitle">Nova Consulta</h2>
+        <button class="icon-btn ghost" id="btnCloseForm" aria-label="Fechar">×</button>
       </div>
       <form id="recordForm" class="form" novalidate>
         <input type="hidden" id="recordId">
@@ -107,7 +107,7 @@
             <input type="date" id="fData" required>
           </div>
           <div class="field">
-            <label for="fClinica">Cl?nica *</label>
+            <label for="fClinica">Clínica *</label>
             <select id="fClinica" required>
               <option value="">Selecione...</option>
             </select>
@@ -117,7 +117,7 @@
             <input type="text" id="fPaciente" required placeholder="Nome do pet" autocomplete="off">
           </div>
           <div class="field">
-            <label for="fResponsavel">Respons?vel (tutor)</label>
+            <label for="fResponsavel">Responsável (tutor)</label>
             <input type="text" id="fResponsavel" placeholder="Nome do tutor" autocomplete="off">
           </div>
           <div class="field">
@@ -137,10 +137,10 @@
         <div class="field">
           <label for="fRetorno">Retorno</label>
           <select id="fRetorno">
-            <option value="">N?o informado</option>
+            <option value="">Não informado</option>
             <option value="Retorno realizado">Retorno realizado</option>
-            <option value="N?o realizado">N?o realizado</option>
-            <option value="?bito">?bito</option>
+            <option value="Não realizado">Não realizado</option>
+            <option value="Óbito">Óbito</option>
           </select>
         </div>
 
@@ -166,17 +166,17 @@
     </div>
   </div>
 
-  <!-- Modal: configura??es -->
+  <!-- Modal: configurações -->
   <div class="modal" id="settingsModal" aria-hidden="true">
     <div class="modal-backdrop" id="settingsBackdrop"></div>
     <div class="modal-sheet small" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-handle"></div>
       <div class="modal-header">
-        <h2 id="settingsTitle">Configura??o</h2>
-        <button class="icon-btn ghost" id="btnCloseSettings" aria-label="Fechar">?</button>
+        <h2 id="settingsTitle">Configuração</h2>
+        <button class="icon-btn ghost" id="btnCloseSettings" aria-label="Fechar">×</button>
       </div>
       <div class="form">
-        <p class="muted">Conecte o app ? sua planilha (API do Google Apps Script). A senha fica salva apenas neste aparelho.</p>
+        <p class="muted">Conecte o app à sua planilha (API do Google Apps Script). A senha fica salva apenas neste aparelho.</p>
         <div class="field">
           <label for="cfgApiUrl">URL da API (Web App do Apps Script) *</label>
           <input type="url" id="cfgApiUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
@@ -196,7 +196,7 @@
         <hr class="sep">
         <div class="field">
           <button type="button" class="btn secondary full" id="btnMigrate">Normalizar planilha (criar IDs)</button>
-          <span class="hint">Use uma vez na c?pia para preencher a coluna ID e padronizar PAGO/RETORNO. Seguro para rodar de novo.</span>
+          <span class="hint">Use uma vez na cópia para preencher a coluna ID e padronizar PAGO/RETORNO. Seguro para rodar de novo.</span>
         </div>
       </div>
     </div>
