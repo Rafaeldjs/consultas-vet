@@ -1,4 +1,3 @@
-
 /**
  * App de controle de consultas (frontend).
  * - API: Google Apps Script Web App (JSON)
@@ -15,14 +14,14 @@
     { key: 'CVS', label: 'CVS', sheet: 'CVS', valor: 200, retornoValor: 180 },
     { key: 'HOSPPET', label: 'HospPet', sheet: 'HOSPPET', valor: 350, retornoValor: 0 },
     { key: 'ROGER', label: 'Roger', sheet: 'Roger', valor: 250, retornoValor: 0 },
-    { key: 'ARCA DE NOE', label: 'Arca de No?', sheet: 'OUTROS', valor: 300, retornoValor: 0 },
+    { key: 'ARCA DE NOE', label: 'Arca de Noé', sheet: 'OUTROS', valor: 300, retornoValor: 0 },
     { key: 'MAIS ANIMAIS', label: 'Mais Animais', sheet: 'OUTROS', valor: 250, retornoValor: 0 },
     { key: 'DR. ANIMAL', label: 'Dr. Animal', sheet: 'OUTROS', valor: 250, retornoValor: 0 },
     { key: 'AMOR DE BICHO', label: 'Amor de Bicho', sheet: 'OUTROS', valor: 250, retornoValor: 0 },
-    { key: 'IMPERIO VET', label: 'Imp?rio Vet', sheet: 'OUTROS', valor: 200, retornoValor: 0 },
-    { key: 'PET SENIOR', label: 'Pet S?nior', sheet: 'OUTROS', valor: 350, retornoValor: 0 },
+    { key: 'IMPERIO VET', label: 'Império Vet', sheet: 'OUTROS', valor: 200, retornoValor: 0 },
+    { key: 'PET SENIOR', label: 'Pet Sênior', sheet: 'OUTROS', valor: 350, retornoValor: 0 },
     { key: 'BICHOS EM CENA', label: 'Bichos em Cena', sheet: 'OUTROS', valor: 350, retornoValor: 0 },
-    { key: 'CATOLICA', label: 'Cat?lica', sheet: 'OUTROS', valor: 200, retornoValor: 0 },
+    { key: 'CATOLICA', label: 'Católica', sheet: 'OUTROS', valor: 200, retornoValor: 0 },
     { key: 'ANIMAL LIFE', label: 'Animal Life', sheet: 'OUTROS', valor: 250, retornoValor: 0 },
     { key: 'WALKER', label: 'Walker', sheet: 'OUTROS', valor: 250, retornoValor: 0 },
     { key: 'ANIMAIS DF', label: 'Animais DF', sheet: 'OUTROS', valor: 250, retornoValor: 0 },
@@ -102,7 +101,7 @@
     loadingBar: $('loadingBar')
   };
 
-  // ===================== INICIALIZA??O =====================
+  // ===================== INICIALIZAÇÃO =====================
   function init() {
     bindEvents();
     populateClinicSelects();
@@ -166,8 +165,8 @@
 
   // ===================== API =====================
   async function api(action, payload = {}) {
-    if (!state.config.apiUrl) throw new Error('URL da API n?o configurada.');
-    if (!state.config.password) throw new Error('Senha n?o configurada.');
+    if (!state.config.apiUrl) throw new Error('URL da API não configurada.');
+    if (!state.config.password) throw new Error('Senha não configurada.');
 
     const body = JSON.stringify({
       action,
@@ -183,7 +182,7 @@
         body
       });
     } catch (err) {
-      throw new Error('Falha de conex?o com a API. Verifique a URL, a internet e a implanta??o do Apps Script.');
+      throw new Error('Falha de conexão com a API. Verifique a URL, a internet e a implantação do Apps Script.');
     }
 
     const text = await res.text();
@@ -191,7 +190,7 @@
     try {
       data = JSON.parse(text);
     } catch (err) {
-      throw new Error('Resposta inv?lida da API. Confirme se a URL termina com /exec e se o Web App est? publicado.');
+      throw new Error('Resposta inválida da API. Confirme se a URL termina com /exec e se o Web App está publicado.');
     }
 
     if (!data || data.ok === false) {
@@ -209,7 +208,7 @@
         populateClinicSelects();
       }
     } catch (err) {
-      // Meta ? opcional; usa defaults
+      // Meta é opcional; usa defaults
       console.warn('Meta:', err.message);
     }
   }
@@ -224,7 +223,7 @@
         ...r,
         _key: String(r.id || (`row:${r.sheet || ''}:${r.rowNumber || 0}`))
       }));
-      // Se a API trouxe cl?nicas desconhecidas, adiciona ao filtro
+      // Se a API trouxe clínicas desconhecidas, adiciona ao filtro
       absorbClinicsFromRecords(state.records);
       applyFiltersAndRender();
     } catch (err) {
@@ -268,7 +267,7 @@
   }
 
   function renderSummary() {
-    // Resumo considera o m?s selecionado (e filtros ativos) para ficar ?til no celular
+    // Resumo considera o mês selecionado (e filtros ativos) para ficar útil no celular
     const base = state.filtered;
     let total = 0, received = 0, pending = 0;
     base.forEach(r => {
@@ -298,13 +297,13 @@
       item.count += 1;
       if (r.pago) item.received += v; else item.pending += v;
       if (isReturnDone(r.retorno)) item.retornos += 1;
-      // Mant?m o label mais "bonito"
+      // Mantém o label mais "bonito"
       if (label && label.length > item.label.length) item.label = label;
     });
 
     const items = Array.from(map.values()).sort((a, b) => b.total - a.total || a.label.localeCompare(b.label, 'pt-BR'));
     if (!items.length) {
-      els.clinicStats.innerHTML = '<div class="muted">Sem dados para o m?s selecionado.</div>';
+      els.clinicStats.innerHTML = '<div class="muted">Sem dados para o mês selecionado.</div>';
       return;
     }
 
@@ -326,7 +325,7 @@
     els.listCount.textContent = `${items.length} registro${items.length === 1 ? '' : 's'}`;
 
     const monthLabel = formatMonthLabel(state.filters.month);
-    els.listTitle.textContent = monthLabel ? `Consultas ? ${monthLabel}` : 'Consultas';
+    els.listTitle.textContent = monthLabel ? `Consultas — ${monthLabel}` : 'Consultas';
 
     if (!items.length) {
       els.recordsList.innerHTML = `
@@ -367,9 +366,9 @@
     const ret = String(r.retorno || '').trim();
     if (ret) {
       const norm = normalizeText(ret);
-      if (norm.includes('obito')) retornoBadge = `<span class="badge obito">?bito</span>`;
+      if (norm.includes('obito')) retornoBadge = `<span class="badge obito">Óbito</span>`;
+      else if (norm.includes('nao')) retornoBadge = `<span class="badge return-no">Não realizou retorno</span>`;
       else if (norm.includes('realiz')) retornoBadge = `<span class="badge return-done">Retorno realizado</span>`;
-      else if (norm.includes('nao')) retornoBadge = `<span class="badge return-no">N?o realizou retorno</span>`;
       else retornoBadge = `<span class="badge">${escapeHtml(ret)}</span>`;
     }
 
@@ -404,12 +403,12 @@
   function renderError(message) {
     els.recordsList.innerHTML = `
       <div class="empty-state">
-        <strong>N?o foi poss?vel carregar</strong>
+        <strong>Não foi possível carregar</strong>
         <span>${escapeHtml(message || 'Erro desconhecido.')}</span>
       </div>`;
   }
 
-  // ===================== FORM / A??ES =====================
+  // ===================== FORM / AÇÕES =====================
   function openForm(record = null) {
     state.editingId = record ? String(record._key || record.id || '') : null;
     els.formError.textContent = '';
@@ -417,7 +416,7 @@
     els.clientRequestId.value = '';
 
     if (record) {
-      els.formTitle.textContent = 'Editar consulta';
+      els.formTitle.textContent = 'Editar Consulta';
       els.recordId.value = record.id || '';
       els.recordForm.dataset.sheet = record.sheet || '';
       els.recordForm.dataset.rowNumber = String(record.rowNumber || '');
@@ -431,7 +430,7 @@
       els.fPago.checked = !!record.pago;
       els.btnDelete.hidden = false;
     } else {
-      els.formTitle.textContent = 'Nova consulta';
+      els.formTitle.textContent = 'Nova Consulta';
       els.recordId.value = '';
       els.recordForm.dataset.sheet = '';
       els.recordForm.dataset.rowNumber = '';
@@ -440,9 +439,9 @@
       els.fRetorno.value = '';
       els.fPago.checked = false;
       els.btnDelete.hidden = true;
-      // Gera requestId para idempot?ncia (evita duplicar por toque repetido)
+      // Gera requestId para idempotência (evita duplicar por toque repetido)
       els.clientRequestId.value = makeClientRequestId();
-      // Pr?-seleciona cl?nica do filtro ou a primeira
+      // Pré-seleciona clínica do filtro ou a primeira
       const preferred = state.filters.clinic || (els.fClinica.options[1] ? els.fClinica.options[1].value : '');
       if (preferred) {
         setClinicSelectValue(preferred);
@@ -452,8 +451,8 @@
 
     updateValorHint();
     openModal(els.formModal);
-    // Foco r?pido no celular
-    setTimeout(() => { (record ? els.fPaciente : els.fPaciente).focus(); }, 120);
+    // Foco rápido no celular
+    setTimeout(() => { els.fPaciente.focus(); }, 120);
   }
 
   function closeForm() {
@@ -463,7 +462,7 @@
   }
 
   function onClinicChange() {
-    // S? sugere valor automaticamente em cadastro novo ou quando o campo est? vazio/igual ao padr?o anterior
+    // Só sugere valor automaticamente em cadastro novo ou quando o campo está vazio/igual ao padrão anterior
     if (state.editingId) {
       updateValorHint();
       return;
@@ -472,13 +471,13 @@
     if (!clinic) { updateValorHint(); return; }
     const proc = els.fProcedimento.value;
     const suggested = (proc === 'Retorno') ? clinic.retornoValor : clinic.valor;
-    // Se est? vazio ou 0, preenche
+    // Se está vazio ou 0, preenche
     const current = String(els.fValor.value).trim();
     if (current === '' || Number(current) === 0) {
       els.fValor.value = suggested;
     } else {
-      // Se o usu?rio ainda n?o "personalizou" muito, atualiza quando troca de cl?nica
-      // (heur?stica simples: se o valor atual ? igual ao padr?o de alguma cl?nica, substitui)
+      // Se o usuário ainda não "personalizou" muito, atualiza quando troca de clínica
+      // (heurística simples: se o valor atual é igual ao padrão de alguma clínica, substitui)
       const matchesAnyDefault = state.clinics.some(c => Number(current) === Number(c.valor) || Number(current) === Number(c.retornoValor));
       if (matchesAnyDefault) els.fValor.value = suggested;
     }
@@ -488,7 +487,7 @@
   function onProcedureChange() {
     const proc = els.fProcedimento.value;
     if (proc === 'Retorno') {
-      // Se retorno cobrado, sugere valor; se n?o, sugere 0
+      // Se retorno cobrado, sugere valor; se não, sugere 0
       if (!state.editingId) {
         const clinic = getSelectedClinic();
         if (clinic) {
@@ -500,7 +499,7 @@
       // Sugere marcar retorno realizado
       if (!els.fRetorno.value) els.fRetorno.value = 'Retorno realizado';
     } else {
-      // Consulta: se valor est? 0, sugere padr?o
+      // Consulta: se valor está 0, sugere padrão
       if (!state.editingId) {
         const clinic = getSelectedClinic();
         const current = String(els.fValor.value).trim();
@@ -516,8 +515,8 @@
     const proc = els.fProcedimento.value;
     if (proc === 'Retorno') {
       els.valorHint.textContent = clinic.retornoValor > 0
-        ? `Retorno nesta cl?nica: ${fmtBRL(clinic.retornoValor)} (pode editar).`
-        : 'Retorno nesta cl?nica: R$ 0,00.';
+        ? `Retorno nesta clínica: ${fmtBRL(clinic.retornoValor)} (pode editar).`
+        : 'Retorno nesta clínica: R$ 0,00.';
     } else {
       els.valorHint.textContent = `Valor sugerido: ${fmtBRL(clinic.valor)} (pode editar).`;
     }
@@ -535,12 +534,12 @@
       return;
     }
 
-    // Idempot?ncia para cadastro novo
+    // Idempotência para cadastro novo
     if (!state.editingId) {
       if (!els.clientRequestId.value) els.clientRequestId.value = makeClientRequestId();
       payload.clientRequestId = els.clientRequestId.value;
     } else {
-      // Envia localiza??o original como fallback (registros antigos sem ID)
+      // Envia localização original como fallback (registros antigos sem ID)
       const original = state.records.find(r => String(r._key) === String(state.editingId));
       if (original) {
         payload.sheet = original.sheet;
@@ -550,6 +549,7 @@
     }
 
     setSaving(true);
+    let saved = false;
     try {
       if (state.editingId) {
         const original = state.records.find(r => String(r._key) === String(state.editingId));
@@ -557,17 +557,21 @@
         showToast('Consulta atualizada.', 'success');
       } else {
         const res = await api('create', payload);
-        showToast(res && res.deduped ? (res.message || 'Consulta j? cadastrada.') : 'Consulta cadastrada.', 'success');
-        // Troca o requestId para o pr?ximo cadastro
+        showToast(res && res.deduped ? (res.message || 'Consulta já cadastrada.') : 'Consulta cadastrada.', 'success');
+        // Troca o requestId para o próximo cadastro
         els.clientRequestId.value = makeClientRequestId();
       }
-      closeForm();
-      await loadRecords();
+      saved = true;
     } catch (err) {
       els.formError.textContent = err.message;
       showToast(err.message, 'error');
     } finally {
       setSaving(false);
+    }
+    // Fecha só depois de liberar o "salvando", senão closeForm() não faz nada
+    if (saved) {
+      closeForm();
+      await loadRecords();
     }
   }
 
@@ -589,8 +593,8 @@
   function validatePayload(p) {
     if (!p.data) return 'Informe a data.';
     if (!p.paciente) return 'Informe o nome do paciente (pet).';
-    if (!p.clinica) return 'Selecione a cl?nica.';
-    if (!(p.valor >= 0)) return 'Informe um valor v?lido.';
+    if (!p.clinica) return 'Selecione a clínica.';
+    if (!(p.valor >= 0)) return 'Informe um valor válido.';
     if (p.procedimento !== 'Retorno' && p.valor <= 0) return 'Informe o valor da consulta.';
     return '';
   }
@@ -609,7 +613,7 @@
       }
       applyFiltersAndRender();
       showToast(res.message || (res.pago ? 'Marcado como pago.' : 'Marcado como pendente.'), 'success');
-      // Se n?o tinha ID antes, recarrega para sincronizar IDs
+      // Se não tinha ID antes, recarrega para sincronizar IDs
       if (!key || String(key).startsWith('row:')) await loadRecords();
     } catch (err) {
       showToast(err.message, 'error');
@@ -620,24 +624,28 @@
 
   async function onDeleteRecord() {
     if (!state.editingId) return;
-    const ok = confirm('Excluir esta consulta? Essa a??o n?o pode ser desfeita.');
+    const ok = confirm('Excluir esta consulta? Essa ação não pode ser desfeita.');
     if (!ok) return;
     const original = state.records.find(r => String(r._key) === String(state.editingId));
     setSaving(true);
+    let deleted = false;
     try {
-      await api('delete', { id: state.editingId, sheet: original ? original.sheet : '', rowNumber: original ? original.rowNumber : 0 });
-      showToast('Consulta exclu?da.', 'success');
-      closeForm();
-      await loadRecords();
+      await api('delete', { id: original ? (original.id || '') : '', sheet: original ? original.sheet : '', rowNumber: original ? original.rowNumber : 0 });
+      showToast('Consulta excluída.', 'success');
+      deleted = true;
     } catch (err) {
       els.formError.textContent = err.message;
       showToast(err.message, 'error');
     } finally {
       setSaving(false);
     }
+    if (deleted) {
+      closeForm();
+      await loadRecords();
+    }
   }
 
-  // ===================== CONFIGURA??ES =====================
+  // ===================== CONFIGURAÇÕES =====================
   function openSettings(message = '') {
     els.settingsError.textContent = message || '';
     els.cfgApiUrl.value = state.config.apiUrl || '';
@@ -655,7 +663,7 @@
     const password = els.cfgPassword.value.trim();
     if (!apiUrl) { els.settingsError.textContent = 'Informe a URL da API.'; return; }
     if (!/^https:\/\/script\.google\.com\//i.test(apiUrl)) {
-      els.settingsError.textContent = 'A URL deve come?ar com https://script.google.com/...';
+      els.settingsError.textContent = 'A URL deve começar com https://script.google.com/...';
       return;
     }
     if (!password) { els.settingsError.textContent = 'Informe a senha.'; return; }
@@ -674,7 +682,7 @@
       await loadRecords();
     } catch (err) {
       els.settingsError.textContent = err.message;
-      showToast('N?o foi poss?vel conectar.', 'error');
+      showToast('Não foi possível conectar.', 'error');
     } finally {
       setLoading(false);
     }
@@ -682,10 +690,10 @@
 
   async function onMigrate() {
     if (!state.config.apiUrl || !state.config.password) {
-      els.settingsError.textContent = 'Salve a conex?o antes de normalizar.';
+      els.settingsError.textContent = 'Salve a conexão antes de normalizar.';
       return;
     }
-    const ok = confirm('Normalizar a planilha agora? Isso cria IDs nas linhas que n?o t?m e padroniza PAGO/RETORNO. Use preferencialmente em uma c?pia primeiro.');
+    const ok = confirm('Normalizar a planilha agora? Isso cria IDs nas linhas que não têm e padroniza PAGO/RETORNO. Use preferencialmente em uma cópia primeiro.');
     if (!ok) return;
     els.btnMigrate.disabled = true;
     els.btnMigrate.textContent = 'Normalizando...';
@@ -743,18 +751,14 @@
     if (!opt) {
       // tenta mapeamentos conhecidos
       const alias = {
-        'ROGER COURA': 'ROGER',
-        'ARCA DE NO?': 'ARCA DE NOE',
-        'IMP?RIO VET': 'IMPERIO VET',
-        'CAT?LICA': 'CATOLICA',
-        'PET S?NIOR': 'PET SENIOR'
+        'ROGER COURA': 'ROGER'
       };
       const mapped = alias[key] || key;
       opt = Array.from(els.fClinica.options).find(o => o.value === mapped);
     }
     if (opt) els.fClinica.value = opt.value;
     else {
-      // adiciona op??o tempor?ria (cl?nica existente na planilha mas fora da lista)
+      // adiciona opção temporária (clínica existente na planilha mas fora da lista)
       const temp = document.createElement('option');
       temp.value = key;
       temp.textContent = value;
@@ -823,7 +827,7 @@
   function closeModal(modal) {
     modal.classList.remove('show');
     modal.setAttribute('aria-hidden', 'true');
-    // S? libera scroll se nenhum outro modal estiver aberto
+    // Só libera scroll se nenhum outro modal estiver aberto
     if (!document.querySelector('.modal.show')) {
       document.body.style.overflow = '';
     }
@@ -885,7 +889,7 @@
     if (!iso) return '';
     const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (m) return `${m[3]}/${m[2]}/${m[1]}`;
-    // tenta dd/mm/aaaa j?
+    // tenta dd/mm/aaaa já
     if (/^\d{2}\/\d{2}\/\d{4}$/.test(String(iso))) return String(iso);
     const d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso);
@@ -894,7 +898,7 @@
   function formatMonthLabel(ym) {
     if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return '';
     const [y, m] = ym.split('-').map(Number);
-    const months = ['janeiro','fevereiro','mar?o','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
     return `${months[m - 1]} de ${y}`;
   }
   function toNumber(v) {
@@ -944,7 +948,7 @@
   }
   function isReturnDone(v) {
     const s = normalizeText(v);
-    return s.includes('realiz');
+    return s.includes('realiz') && !s.includes('nao');
   }
   function normalizeProc(v) {
     const s = normalizeText(v);
@@ -954,12 +958,9 @@
   function normalizeReturnValue(v) {
     const s = normalizeText(v);
     if (!s) return '';
-    if (s.includes('obito')) return '?bito';
-    if (s.includes('nao')) return 'N?o realizado';
+    if (s.includes('obito')) return 'Óbito';
+    if (s.includes('nao')) return 'Não realizado';
     if (s.includes('realiz')) return 'Retorno realizado';
-    // Se j? for um dos valores conhecidos
-    const raw = String(v || '').trim();
-    if (['Retorno realizado', 'N?o realizado', '?bito'].includes(raw)) return raw;
     return '';
   }
 
